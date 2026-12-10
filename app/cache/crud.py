@@ -2,10 +2,11 @@ from redis.asyncio import Redis
 
 import os
 
-r = Redis(
-    host=os.getenv("REDIS_HOST"),
-    port=int(os.getenv("REDIS_PORT")),
-    db=os.getenv("REDIS_DB"),
+r = Redis.from_url(
+    os.getenv("REDIS_URI"),
+    # host=os.getenv("REDIS_HOST"),
+    # port=int(os.getenv("REDIS_PORT")),
+    # db=os.getenv("REDIS_DB"),
     decode_responses=True
 )
 
