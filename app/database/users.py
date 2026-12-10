@@ -2,7 +2,7 @@ import bson
 from typing import Literal, Any
 from pymongo import UpdateOne
 
-from database import mongodb, filter_options
+from app.database import mongodb, filter_options
 
 
 async def get_user(

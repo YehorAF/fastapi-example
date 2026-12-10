@@ -4,8 +4,8 @@ from typing import Literal, Any
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
-from database import mongodb, filter_options
-from schemas import RequestStatusEnum
+from app.database import mongodb, filter_options
+from app.schemas import RequestStatusEnum
 
 
 async def get_request(
