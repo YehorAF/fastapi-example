@@ -2,7 +2,7 @@ from typing import Literal
 from datetime import datetime
 from pydantic import BaseModel, Field, field_validator
 
-from schemas import ReactionEnum, PyObjectId
+from app.schemas import ReactionEnum, PyObjectId
 
 
 class TimeValidation(BaseModel):

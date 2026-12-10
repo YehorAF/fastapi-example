@@ -1,7 +1,7 @@
 from typing import Optional
 from pydantic import BaseModel, EmailStr, FilePath, AnyUrl, Field
 
-from schemas import PyObjectId
+from app.schemas import PyObjectId
 
 
 class UserModel(BaseModel):

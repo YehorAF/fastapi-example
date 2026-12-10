@@ -2,8 +2,8 @@ from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel, AnyUrl, FilePath, Field
 
-from schemas import PyObjectId, ReactionEnum
-from schemas.users import UserModel
+from app.schemas import PyObjectId, ReactionEnum
+from app.schemas.users import UserModel
 
 
 class DayModel(BaseModel):

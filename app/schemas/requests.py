@@ -2,8 +2,8 @@ from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel, EmailStr, Field
 
-from schemas import PyObjectId, RequestStatusEnum
-from schemas.users import UserModel, RequestUserModel
+from app.schemas import PyObjectId, RequestStatusEnum
+from app.schemas.users import UserModel, RequestUserModel
 
 
 class RequestModel(BaseModel):
