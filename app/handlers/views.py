@@ -7,20 +7,19 @@ from fastapi.exceptions import HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
-from schemas import PyObjectId
-from schemas.queries import QueryDays, QueryRequests
-from utils.dependencies import is_authed
-
-from database.users import get_user as mongo_get_user
-from database.days import (
+from app.schemas import PyObjectId
+from app.schemas.queries import QueryDays, QueryRequests
+from app.utils.dependencies import is_authed
+from app.database.users import get_user as mongo_get_user
+from app.database.days import (
     get_day_list_with_checking as mongo_get_day_list_with_checking
 )
-from database.requests import (
+from app.database.requests import (
     get_request_list_with_checking as mongo_get_request_list_with_checking
 )
 
 views_router = APIRouter()
-templates = Jinja2Templates("templates")
+templates = Jinja2Templates("app/templates")
 
 
 @views_router.get("/",response_class=HTMLResponse)

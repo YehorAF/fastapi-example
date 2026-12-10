@@ -6,22 +6,22 @@ from fastapi import APIRouter, Query, Depends
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import HTTPException
 
-from database.users import (
+from app.database.users import (
     get_user_list as mongo_get_user_list,
     add_friends_to_users as mongo_add_friends_to_users
     
 )
-from database.requests import (
+from app.database.requests import (
     get_request_list as mongo_get_request_list,
     insert_request_with_cheking as mongo_insert_request_with_cheking,
     update_request as mongo_update_request,
     find_and_update_request as monogo_find_and_update_request,
     find_and_delete_request as mongo_find_and_delete_request
 )
-from schemas import PyObjectId
-from schemas.requests import InsertRequestModel, GetRequestListModel
-from schemas.queries import QueryRequests
-from utils.dependencies import is_authed
+from app.schemas import PyObjectId
+from app.schemas.requests import InsertRequestModel, GetRequestListModel
+from app.schemas.queries import QueryRequests
+from app.utils.dependencies import is_authed
 
 requests_router = APIRouter(prefix="/api/requests")
 

@@ -13,15 +13,15 @@ from fastapi import APIRouter, Request, Depends, UploadFile
 from fastapi.exceptions import HTTPException
 from fastapi.responses import RedirectResponse, JSONResponse
 
-from cache.crud import cache_user, delete_user_cache
-from database.users import (
+from app.cache.crud import cache_user, delete_user_cache
+from app.database.users import (
     get_user as mongo_get_user,
     insert_user as mongo_insert_user,
     update_user as mongo_update_user,
     delete_user as mongo_delete_user,
     remove_friends_from_user as mongo_remove_friends_from_user
 )
-from schemas.users import (
+from app.schemas.users import (
     PyObjectId,
     UserModel,
     GetMeModel, 
@@ -29,8 +29,8 @@ from schemas.users import (
     InsertUserModel,
     AuthUserModel
 )
-from utils import create_or_clear_dir, check_user_actions
-from utils.dependencies import is_authed
+from app.utils import create_or_clear_dir, check_user_actions
+from app.utils.dependencies import is_authed
 
 users_router = APIRouter(prefix="/api/users")
 
