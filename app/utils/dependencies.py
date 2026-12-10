@@ -1,7 +1,7 @@
-from fastapi import Request, HTTPException
+from fastapi import Depends, Request, HTTPException
 
-from cache.crud import get_user_from_cache
-from utils.exceptions import TokenException
+from app.cache.crud import get_user_from_cache
+from app.utils.exceptions import TokenException
 
 
 async def is_admin(request: Request):
