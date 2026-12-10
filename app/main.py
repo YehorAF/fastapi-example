@@ -1,6 +1,6 @@
 import aiofiles
 import dotenv
-from typing import Annotated, Any, AsyncIterable
+from typing import Annotated, Any, Iterable
 import os
 
 if not os.getenv("MONGO_URI"):
@@ -10,12 +10,12 @@ from fastapi import FastAPI, Request, HTTPException, Depends, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse, StreamingResponse
 
-from handlers.views import views_router
-from handlers.users import users_router
-from handlers.requests import requests_router
-from handlers.days import days_router
-from utils.dependencies import is_authed
-from utils.exceptions import TokenException
+from app.handlers.views import views_router
+from app.handlers.users import users_router
+from app.handlers.requests import requests_router
+from app.handlers.days import days_router
+from app.utils.dependencies import is_authed
+from app.utils.exceptions import TokenException
 
 app = FastAPI()
 
@@ -25,10 +25,7 @@ async def handle_token_issue(request: Request, exc: TokenException):
     if exc.is_api:
         raise HTTPException(403, "you should auth to use api")
 
-    response = RedirectResponse("/auth")
-    response.delete_cookie("token")
-    
-    return response
+    return RedirectResponse("/auth")
 
 
 @app.get("/public/{dir}/{dir_id}/{filename}", response_class=StreamingResponse)
@@ -38,7 +35,7 @@ async def handle_files(
     filename: str,
     request: Request, 
     user_cache: Annotated[dict[str, Any], Depends(is_authed)]
-) -> AsyncIterable[bytes]:
+):
     path = (
         f"{os.getenv('PRJ_DIR')}{os.getenv('PUBLIC_DIR')}/"
         f"{dir}/{dir_id}/{filename}"
@@ -51,11 +48,12 @@ async def handle_files(
                 else:
                     break
     except Exception as ex:
+        print(ex)
         raise HTTPException(404, "not such file")
 
 
 
-app.mount("/static", StaticFiles(directory="static"), "static")
+app.mount("/static", StaticFiles(directory="app/static"), "static")
 
 app.include_router(views_router)
 app.include_router(users_router)
